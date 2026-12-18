@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Такса-симулятор">
+  <title>Такса-симулятор</title>
+  <defs>
+    <!-- Тёплый тёмный фон: радиально от #2c1d13 в центре к #1c1410 по краям -->
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%" fx="50%" fy="40%">
+      <stop offset="0" stop-color="#322116"/>
+      <stop offset="0.45" stop-color="#261a12"/>
+      <stop offset="1" stop-color="#1c1410"/>
+    </radialGradient>
+
+    <!-- Шерсть головы -->
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf8441"/>
+      <stop offset="0.55" stop-color="#b96b2e"/>
+      <stop offset="1" stop-color="#9c5522"/>
+    </linearGradient>
+
+    <!-- Светлая мордочка -->
+    <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eeb877"/>
+      <stop offset="0.6" stop-color="#e0a260"/>
+      <stop offset="1" stop-color="#cc8948"/>
+    </linearGradient>
+
+    <!-- Висячее ухо -->
+    <linearGradient id="ear" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#8a4e25"/>
+      <stop offset="0.6" stop-color="#6e3c1b"/>
+      <stop offset="1" stop-color="#552c12"/>
+    </linearGradient>
+
+    <!-- Нос -->
+    <radialGradient id="nose" cx="42%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#4a3124"/>
+      <stop offset="0.55" stop-color="#2a1a12"/>
+      <stop offset="1" stop-color="#170e0a"/>
+    </radialGradient>
+
+    <!-- Ошейник -->
+    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9553d"/>
+      <stop offset="1" stop-color="#9e2f21"/>
+    </linearGradient>
+
+    <!-- Жетон -->
+    <radialGradient id="tag" cx="38%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.55" stop-color="#f0b545"/>
+      <stop offset="1" stop-color="#b9781f"/>
+    </radialGradient>
+
+    <!-- Мягкая тень под подбородком на ошейнике -->
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Фон: сплошной, без прозрачности (подходит и для maskable) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Тёплое свечение за головой -->
+  <circle cx="256" cy="246" r="176" fill="#3a281c" opacity="0.45" filter="url(#soft)"/>
+
+  <!-- Вся мордочка — в центральной части (~70% канвы), с лёгким наклоном для милоты -->
+  <g transform="rotate(-4 256 256) translate(256 256) scale(0.9) translate(-256 -256)">
+
+    <!-- Ошейник (за головой, виден снизу и по бокам) -->
+    <path d="M 146 384
+             C 188 452 324 452 366 384
+             L 368 420
+             C 330 492 182 492 144 420 Z"
+          fill="url(#collar)"/>
+    <!-- Блик на ошейнике -->
+    <path d="M 156 392 C 196 450 316 450 356 392"
+          fill="none" stroke="#f07a62" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Голова (вытянутая таксиная морда) -->
+    <path d="M 256 92
+             C 314 92 354 130 358 190
+             C 360 226 350 256 340 284
+             C 328 314 318 340 314 364
+             C 308 396 288 418 256 418
+             C 224 418 204 396 198 364
+             C 194 340 184 314 172 284
+             C 162 256 152 226 154 190
+             C 158 130 198 92 256 92 Z"
+          fill="url(#coat)"/>
+    <!-- Мягкий блик на макушке -->
+    <ellipse cx="256" cy="136" rx="62" ry="26" fill="#f0a35e" opacity="0.28"/>
+
+    <!-- Светлая мордочка -->
+    <path d="M 256 236
+             C 297 236 319 268 319 312
+             C 319 352 315 384 299 404
+             C 286 419 271 425 256 425
+             C 241 425 226 419 213 404
+             C 197 384 193 352 193 312
+             C 193 268 215 236 256 236 Z"
+          fill="url(#muzzle)"/>
+    <!-- Переносица -->
+    <ellipse cx="256" cy="298" rx="13" ry="36" fill="#f8d5a2" opacity="0.38"/>
+
+    <!-- Бровки (таксиные подпалины) -->
+    <ellipse cx="207" cy="184" rx="17" ry="11" fill="#eab072" opacity="0.92" transform="rotate(-14 207 184)"/>
+    <ellipse cx="305" cy="184" rx="17" ry="11" fill="#eab072" opacity="0.92" transform="rotate(14 305 184)"/>
+
+    <!-- Глаза -->
+    <g>
+      <ellipse cx="212" cy="225" rx="19" ry="22" fill="#170d09"/>
+      <ellipse cx="212" cy="227" rx="15" ry="17" fill="#5e3417" opacity="0.9"/>
+      <ellipse cx="212" cy="225" rx="11" ry="13" fill="#100906"/>
+      <circle cx="205.5" cy="217.5" r="5.8" fill="#ffffff" opacity="0.95"/>
+      <circle cx="219" cy="232" r="2.5" fill="#ffffff" opacity="0.6"/>
+    </g>
+    <g>
+      <ellipse cx="300" cy="225" rx="19" ry="22" fill="#170d09"/>
+      <ellipse cx="300" cy="227" rx="15" ry="17" fill="#5e3417" opacity="0.9"/>
+      <ellipse cx="300" cy="225" rx="11" ry="13" fill="#100906"/>
+      <circle cx="293.5" cy="217.5" r="5.8" fill="#ffffff" opacity="0.95"/>
+      <circle cx="307" cy="232" r="2.5" fill="#ffffff" opacity="0.6"/>
+    </g>
+
+    <!-- Точки вибрисс на мордочке -->
+    <g fill="#b1743d" opacity="0.6">
+      <circle cx="212" cy="366" r="2.6"/>
+      <circle cx="206" cy="380" r="2.6"/>
+      <circle cx="214" cy="392" r="2.6"/>
+      <circle cx="300" cy="366" r="2.6"/>
+      <circle cx="306" cy="380" r="2.6"/>
+      <circle cx="298" cy="392" r="2.6"/>
+    </g>
+
+    <!-- Нос -->
+    <path d="M 225 359
+             C 225 349 240 344 256 344
+             C 272 344 287 349 287 359
+             C 287 372 273 391 263 398
+             C 259 401 253 401 249 398
+             C 239 391 225 372 225 359 Z"
+          fill="url(#nose)"/>
+    <ellipse cx="244" cy="357" rx="12" ry="5" fill="#9a7a66" opacity="0.5" transform="rotate(-14 244 357)"/>
+    <circle cx="273" cy="360" r="3" fill="#8a6a58" opacity="0.45"/>
+
+    <!-- Улыбка -->
+    <path d="M 256 397 L 256 405
+             C 251 415 238 418 230 410
+             M 256 405
+             C 261 415 274 418 282 410"
+          fill="none" stroke="#3b2214" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Левое висячее ухо -->
+    <g>
+      <path d="M 188 118
+               C 142 124 106 172 100 242
+               C 94 306 104 368 132 398
+               C 148 414 174 406 178 382
+               C 182 352 166 318 164 276
+               C 162 230 170 176 198 140
+               C 196 128 192 119 188 118 Z"
+            fill="url(#ear)"/>
+      <path d="M 172 140 C 138 168 120 212 116 262"
+            fill="none" stroke="#b06c3d" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+    </g>
+
+    <!-- Правое висячее ухо -->
+    <g>
+      <path d="M 324 118
+               C 370 124 406 172 412 242
+               C 418 306 408 368 380 398
+               C 364 414 338 406 334 382
+               C 330 352 346 318 348 276
+               C 350 230 342 176 314 140
+               C 316 128 320 119 324 118 Z"
+            fill="url(#ear)"/>
+      <path d="M 340 140 C 374 168 392 212 396 262"
+            fill="none" stroke="#b06c3d" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+    </g>
+
+    <!-- Жетон-косточка на ошейнике -->
+    <g>
+      <circle cx="256" cy="452" r="14.5" fill="url(#tag)" stroke="#8a5a16" stroke-width="2"/>
+      <g transform="translate(256 452) rotate(-20)" fill="#7c4e12" opacity="0.9">
+        <rect x="-7.5" y="-2.6" width="15" height="5.2" rx="2.6"/>
+        <circle cx="-7.5" cy="-3" r="2.9"/>
+        <circle cx="-7.5" cy="3" r="2.9"/>
+        <circle cx="7.5" cy="-3" r="2.9"/>
+        <circle cx="7.5" cy="3" r="2.9"/>
+      </g>
+    </g>
+  </g>
+</svg>
